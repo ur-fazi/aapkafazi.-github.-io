@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ashuu 💞</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+/* Pages */
+.page { display:none; flex-direction:column; justify-content:center; align-items:center; height:100vh; width:100vw; padding:20px; transition:all 1s ease; }
+.active { display:flex; animation: fadeIn 1.5s ease forwards; }
+
+/* Buttons */
+button {
+  padding:15px 35px;
+  background:#ff4da6;
+  border:none;
+  border-radius:40px;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 20px pink;
+  transition: transform 0.2s;
+  margin-top:20px;
+}
+button:hover { transform: scale(1.1); }
+
+/* Glowing text */
+h1 { font-size:2.8em; margin-bottom:10px; animation: glow 1.5s infinite alternate; }
+p { font-size:1.2em; margin:5px 0; }
+@keyframes glow { from{ text-shadow:0 0 10px #ff77aa,0 0 20px #ff88bb; } to{ text-shadow:0 0 30px #ff55cc,0 0 40px #ff66dd; } }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+/* Floating hearts */
+.heart {
+  position:absolute;
+  font-size:25px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  0%{transform:translateY(100vh) rotate(0deg);opacity:1;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Page 1: Tap to Start -->
+<div class="page active" id="page1" style="background: linear-gradient(135deg,#ff9a9e 0%,#fad0c4 100%);">
+  <button id="startBtn">💗 Tap to Start 💗</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2" style="background: linear-gradient(135deg,#a18cd1 0%,#fbc2eb 100%);">
+  <h1>Ashuu 💞</h1>
+  <p>Tum meri zindagi ka sabse khoobsurat hissa ho ✨</p>
+  <button id="nextBtn1">Next 💖</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3" style="background: linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%);">
+  <h1>Meri Khushi</h1>
+  <p>Tumhari muskan meri duniya roshan karti hai 🌸</p>
+  <button id="nextBtn2">Next 💞</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4" style="background: linear-gradient(135deg,#cfd9df 0%,#e2ebf0 100%);">
+  <h1>Tum Ho</h1>
+  <p>Meri har khushi ka reason tum ho 😍</p>
+  <button id="nextBtn3">Next 💖</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5" style="background: linear-gradient(135deg,#f6d365 0%,#fda085 100%);">
+  <h1>Meri Zindagi</h1>
+  <p>Tumhare bina sab adhoora lagta hai ✨</p>
+  <button id="nextBtn4">Next 💞</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="page6" style="background: linear-gradient(135deg,#89f7fe 0%,#66a6ff 100%);">
+  <h1>Tum Hi</h1>
+  <p>Meri dhadkan ka reason tum ho 💖</p>
+  <button id="nextBtn5">Next 💖</button>
+</div>
+
+<!-- Page 7: Proposal -->
+<div class="page" id="page7" style="background: linear-gradient(135deg,#ff9a9e 0%,#fecfef 100%);">
+  <h1>Will you be mine forever? 💍</h1>
+  <button id="loveBtn">Yes 💞</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/02/02/audio_9d1c1e2336.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const pages = [];
+for(let i=1;i<=7;i++){ pages.push(document.getElementById('page'+i)); }
+
+const startBtn = document.getElementById('startBtn');
+const nextBtns = [document.getElementById('nextBtn1'),document.getElementById('nextBtn2'),document.getElementById('nextBtn3'),document.getElementById('nextBtn4'),document.getElementById('nextBtn5')];
+const loveBtn = document.getElementById('loveBtn');
+const music = document.getElementById('bgMusic');
+
+function createHearts(num){
+  for(let i=0;i<num;i++){
+    let heart = document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=(3+Math.random()*3)+'s';
+    heart.style.fontSize=(15+Math.random()*20)+'px';
+    heart.innerHTML=Math.random()>0.5?'💖':'✨';
+    document.body.appendChild(heart);
+  }
+}
+
+// Start button
+startBtn.onclick = () => {
+  pages[0].classList.remove('active');
+  pages[1].classList.add('active');
+  music.play().catch(e=>console.log(e));
+  createHearts(70);
+};
+
+// Next buttons
+for(let i=0;i<nextBtns.length;i++){
+  nextBtns[i].onclick = () => {
+    pages[i+1].classList.remove('active');
+    pages[i+2].classList.add('active');
+    createHearts(50);
+  }
+}
+
+// Proposal button
+loveBtn.onclick = () => {
+  alert("💞 Ashuu, tumne meri zindagi complete kar di! 💖");
+};
+</script>
+
+</body>
+</html>
